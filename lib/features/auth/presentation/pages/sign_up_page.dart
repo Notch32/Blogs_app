@@ -30,6 +30,10 @@ class _SignUpPageState extends State<SignUpPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        automaticallyImplyLeading: true,
+      ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12.0),
         child: Column(
@@ -65,19 +69,24 @@ class _SignUpPageState extends State<SignUpPage> {
             AuthButton(buttonText: "Sign Up", onTap: () {}),
 
             //Don't Have Account
-            RichText(
-              text: TextSpan(
-                text: "Already Have Account? ",
-                style: Theme.of(context).textTheme.titleMedium,
-                children: [
-                  TextSpan(
-                    text: "Sign In",
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: AppPalette.gradient2,
-                      fontWeight: FontWeight.bold,
+            GestureDetector(
+              onTap: () {
+                Navigator.pop(context);
+              },
+              child: RichText(
+                text: TextSpan(
+                  text: "Already Have Account? ",
+                  style: Theme.of(context).textTheme.titleMedium,
+                  children: [
+                    TextSpan(
+                      text: "Sign In",
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        color: AppPalette.gradient2,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],
